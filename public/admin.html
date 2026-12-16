@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4f1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin Studio — KATHA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <section class="admin-login" id="admin-login" hidden>
+      <a class="wordmark admin-wordmark" href="/">KATHA<span class="wordmark-dot">.</span></a>
+      <div class="login-card">
+        <p class="eyebrow dark-eyebrow">PRIVATE ACCESS · KATHA CONTROL</p>
+        <h1>Welcome <span>back.</span></h1>
+        <p class="login-subtitle">Sign in to curate the KATHA story collection. Three trusted admin accounts can share the studio.</p>
+        <form id="login-form" class="admin-form">
+          <label for="login-email">Admin email</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" placeholder="you@katha.in" required maxlength="254">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="button button-dark button-full" type="submit">Enter studio <span aria-hidden="true">→</span></button>
+          <p class="form-message" id="login-message" role="alert"></p>
+        </form>
+        <a class="back-home" href="/">← Back to KATHA</a>
+      </div>
+      <p class="login-footnote">THREE ADMIN SEATS · ONE STORYTELLING STUDIO</p>
+    </section>
+
+    <section class="admin-app" id="admin-app" hidden>
+      <aside class="admin-sidebar">
+        <a class="wordmark admin-wordmark" href="/">KATHA<span class="wordmark-dot">.</span></a>
+        <p class="sidebar-label">WORKSPACE · UP TO 3 ADMINS</p>
+        <button class="side-nav active" data-panel="overview"><span class="side-icon">▦</span> Overview</button>
+        <button class="side-nav" data-panel="stories"><span class="side-icon">▶</span> Stories</button>
+        <button class="side-nav" data-panel="categories"><span class="side-icon">⌘</span> Categories</button>
+        <div class="sidebar-bottom">
+          <div class="admin-user"><span class="user-avatar">K</span><div><strong>Studio Admin</strong><small id="admin-email"></small></div></div>
+          <button class="logout-button" id="logout-button">Sign out <span aria-hidden="true">↗</span></button>
+          <a class="view-site-link" href="/">← View website</a>
+        </div>
+      </aside>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <div><p class="eyebrow dark-eyebrow">KATHA / CONTROL ROOM</p><h1 id="panel-title">Overview</h1><p class="admin-top-note">Your stories, categories and publishing desk — all in one place.</p></div>
+          <button class="button button-dark admin-add-top" id="open-new-story">+ Add a story</button>
+        </header>
+
+        <section class="admin-panel" id="panel-overview">
+          <div class="welcome-strip"><div><p class="eyebrow">YOUR PLATFORM, YOUR POINT OF VIEW</p><h2>Make room for a <span>good story.</span></h2><p>Publish thoughtful Hindi stories that inform, inspire and stay in mind.</p></div><div class="welcome-mark" aria-hidden="true">क</div></div>
+          <div class="stat-grid">
+            <article class="stat-card"><span>ALL STORIES</span><strong id="stat-total">0</strong><small>In your library</small></article>
+            <article class="stat-card"><span>PUBLISHED</span><strong id="stat-published">0</strong><small>Live on KATHA</small></article>
+            <article class="stat-card"><span>DRAFTS</span><strong id="stat-drafts">0</strong><small>Not public yet</small></article>
+            <article class="stat-card"><span>FEATURED</span><strong id="stat-featured">0</strong><small>Highlighted stories</small></article>
+          </div>
+          <div class="admin-section-head"><div><p class="eyebrow dark-eyebrow">CONTENT MANAGEMENT</p><h2>Recently updated</h2></div><button class="subtle-button" data-go-panel="stories">View all stories →</button></div>
+          <div id="recent-stories" class="admin-story-list"></div>
+        </section>
+
+        <section class="admin-panel" id="panel-stories" hidden>
+          <div class="panel-intro"><div><p class="eyebrow dark-eyebrow">PUBLISHING DESK</p><h2>Your stories, <span>your edit.</span></h2><p>Upload a video, choose a category and decide when it goes live.</p></div><button class="button button-dark" id="open-new-story-secondary">+ New story</button></div>
+          <div class="story-toolbar"><input type="search" id="admin-story-search" placeholder="Search your stories…"><select id="admin-story-filter" aria-label="Filter by publication status"><option value="all">All stories</option><option value="published">Published</option><option value="draft">Drafts</option><option value="featured">Featured</option></select></div>
+          <div id="all-stories" class="admin-story-list"></div>
+          <div class="admin-empty" id="admin-stories-empty" hidden><span>∅</span><h3>Your story shelf is empty.</h3><p>Start with the first upload. Everything you publish will appear here.</p><button class="button button-dark" id="empty-add-story">Add your first story</button></div>
+        </section>
+
+        <section class="admin-panel" id="panel-categories" hidden>
+          <div class="panel-intro"><div><p class="eyebrow dark-eyebrow">ORGANISE THE LIBRARY</p><h2>Make space for <span>every subject.</span></h2><p>Built-in categories are always available. Add your own themes as your collection grows.</p></div></div>
+          <div class="category-admin-layout">
+            <form id="category-form" class="category-create-card">
+              <p class="eyebrow dark-eyebrow">CREATE A CATEGORY</p><h3>New shelf.</h3>
+              <label for="category-hi">Hindi name</label><input id="category-hi" maxlength="48" placeholder="जैसे — कला" required>
+              <label for="category-en">English name</label><input id="category-en" maxlength="48" placeholder="e.g. Art & Design" required>
+              <button class="button button-dark button-full" type="submit">Add category <span aria-hidden="true">→</span></button>
+              <p id="category-message" class="form-message" role="status"></p>
+            </form>
+            <div class="category-admin-list-wrap"><div class="admin-section-head"><div><p class="eyebrow dark-eyebrow">YOUR TOPICS</p><h2>All categories</h2></div><span id="category-total" class="story-count">0 CATEGORIES</span></div><div id="admin-category-list" class="category-admin-list"></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="story-editor" id="story-editor">
+    <form id="story-form" class="editor-form" enctype="multipart/form-data">
+      <div class="editor-header"><div><p class="eyebrow dark-eyebrow">KATHA / STORY EDITOR</p><h2 id="editor-title">Add a <span>new story.</span></h2></div><button type="button" class="modal-close" id="close-editor" aria-label="Close">×</button></div>
+      <input type="hidden" id="story-id">
+      <div class="editor-grid">
+        <div class="editor-main-fields">
+          <label for="story-title">Story title <span>*</span></label><input id="story-title" name="title" type="text" maxlength="120" placeholder="Give your story a name" required>
+          <label for="story-description">Short description</label><textarea id="story-description" name="description" rows="4" maxlength="1200" placeholder="What will viewers take away from this story?"></textarea>
+          <label for="story-category">Category <span>*</span></label><select id="story-category" name="categoryId" required></select>
+          <div class="upload-field"><div><label for="story-video">Video file <span>*</span></label><small>MP4, WebM or MOV · up to <span id="video-limit-label">512</span> MB</small></div><input id="story-video" name="video" type="file" accept="video/mp4,video/webm,video/quicktime,.m4v"></div>
+          <div class="upload-field"><div><label for="story-poster">Poster image</label><small>JPG, PNG or WebP · optional</small></div><input id="story-poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp"></div>
+          <label class="remove-poster-check" id="remove-poster-wrap" hidden><input type="checkbox" id="remove-poster" name="removePoster" value="true"> Remove current poster</label>
+        </div>
+        <aside class="editor-side-fields">
+          <div class="publish-card"><p class="eyebrow dark-eyebrow">PUBLISHING</p><label class="toggle-row"><span><strong>Publish story</strong><small>Visible to everyone</small></span><input type="checkbox" id="story-published" name="published"><i></i></label><label class="toggle-row"><span><strong>Feature story</strong><small>Show at the top of the library</small></span><input type="checkbox" id="story-featured" name="featured"><i></i></label></div>
+          <div class="poster-preview" id="poster-preview"><span>POSTER PREVIEW</span><div>No image selected</div></div>
+        </aside>
+      </div>
+      <div class="upload-progress" id="upload-progress" hidden><div><span id="upload-status">Uploading…</span><strong id="upload-percent">0%</strong></div><div class="progress-track"><i id="progress-fill"></i></div></div>
+      <p class="editor-message" id="editor-message" role="alert"></p>
+      <div class="editor-footer"><button class="subtle-button" type="button" id="cancel-editor">Cancel</button><button class="button button-dark" type="submit" id="save-story-button">Save story <span aria-hidden="true">→</span></button></div>
+    </form>
+  </dialog>
+  <div class="toast admin-toast" id="admin-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
