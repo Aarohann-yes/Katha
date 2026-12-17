@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="कथालोक — Hindi short films, stories and ideas that stay with you.">
+  <title>कथालोक — हर कहानी में नई सोच</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body class="site-body">
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Katha home">कथालोक<span class="wordmark-dot">.</span></a>
+    <nav class="main-nav" aria-label="मुख्य नेविगेशन" role="tablist">
+      <button class="nav-link active" type="button" role="tab" aria-selected="true" data-tab="home">मुखपृष्ठ</button>
+      <button class="nav-link" type="button" role="tab" aria-selected="false" data-tab="categories">श्रेणियाँ</button>
+      <button class="nav-link" type="button" role="tab" aria-selected="false" data-tab="library">कहानी-संग्रह</button>
+      <button class="nav-link" type="button" role="tab" aria-selected="false" data-tab="about">हमारे बारे में</button>
+    </nav>
+    <div class="header-actions">
+      <label class="search-box" for="story-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="story-search" type="search" placeholder="कहानियाँ खोजें" autocomplete="off">
+      </label>
+      <a class="admin-link" href="/login">प्रवेश <span aria-hidden="true">↗</span></a>
+      <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="tab-stage">
+    <section class="tab-panel active" id="tab-home" role="tabpanel">
+    <section class="hero" id="discover">
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-mark" aria-hidden="true">क</div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> हिंदी कहानियों की दुनिया · जिज्ञासा से भरी</p>
+        <h1>हर कहानी में<br><span>एक नई सोच।</span></h1>
+        <p class="hero-copy">छोटी कहानियाँ। बड़े विचार।<br>ज्ञान, प्रेरणा और मनोरंजन से भरी छोटी हिंदी कहानियाँ।</p>
+        <div class="hero-actions">
+          <button class="button button-light" type="button" data-tab-target="library">कहानियाँ देखें <span aria-hidden="true">↘</span></button>
+          <button class="text-link" type="button" data-tab-target="categories">श्रेणी चुनें <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="hero-side-note"><span>०१ / आपकी अगली सीख</span><span>हिंदी · रोचक · ज्ञानवर्धक</span></div>
+      <div class="hero-bottom-line"><span>एक कहानी, एक नई सोच।</span><span class="scroll-cue">आगे देखने के लिए नीचे जाएँ <span aria-hidden="true">↓</span></span></div>
+    </section>
+
+    </section>
+
+    <section class="tab-panel" id="tab-categories" role="tabpanel" hidden>
+    <section class="category-section section-shell" id="categories">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark-eyebrow">अपनी रुचि की दुनिया खोजें</p>
+          <h2>अपनी पसंद की <span>श्रेणी चुनें।</span></h2>
+        </div>
+        <p class="section-note">हर रुचि एक नई सीख तक ले जाती है।<br>अपना विषय चुनिए।</p>
+      </div>
+      <div class="category-list" id="category-list" aria-label="कहानी की श्रेणियाँ">
+        <span class="category-loading">श्रेणियाँ लाई जा रही हैं…</span>
+      </div>
+    </section>
+
+    </section>
+
+    <section class="tab-panel" id="tab-library" role="tabpanel" hidden>
+    <section class="library-section section-shell" id="library">
+      <div class="library-heading">
+        <div>
+          <p class="eyebrow dark-eyebrow">कथालोक संग्रह</p>
+          <h2 id="library-title">कहानियों का <span>संग्रह।</span></h2>
+        </div>
+        <div class="library-controls">
+          <span class="story-count" id="story-count">० कहानियाँ</span>
+          <button class="clear-filter" id="clear-filter" hidden>फ़िल्टर हटाएँ <span aria-hidden="true">×</span></button>
+        </div>
+      </div>
+      <div id="story-grid" class="story-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-orbit" aria-hidden="true"><span></span><i></i></div>
+        <p class="eyebrow dark-eyebrow">नई शुरुआत</p>
+        <h3>अभी कोई कहानी नहीं।</h3>
+        <p>यह संग्रह पहली कहानी की प्रतीक्षा में है।<br>नई कहानियाँ जल्द ही यहाँ दिखाई देंगी।</p>
+      </div>
+      <div class="no-results" id="no-results" hidden>
+        <h3>कुछ नहीं मिला।</h3>
+        <p>दूसरा शब्द खोजें या कोई और श्रेणी चुनें।</p>
+      </div>
+    </section>
+
+    </section>
+
+    <section class="tab-panel" id="tab-about" role="tabpanel" hidden>
+    <section class="manifesto" id="about">
+      <div class="manifesto-inner">
+        <p class="eyebrow">कथालोक क्यों</p>
+        <h2>सिर्फ़ देखने के लिए नहीं,<br>कुछ नया <span>सीखने के लिए।</span></h2>
+        <p>हमारा विश्वास है कि एक अच्छी कहानी कठिन बात को सरल बना सकती है और सोचने का नया रास्ता खोल सकती है।</p>
+        <div class="manifesto-signoff">सोचिए। सीखिए। आगे बढ़िए।</div>
+      </div>
+      <div class="manifesto-number" aria-hidden="true">कथा</div>
+    </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark footer-wordmark" href="/">कथालोक<span class="wordmark-dot">.</span></a>
+    <span>हर कहानी में नई सोच।</span>
+    <span>© <span id="year"></span> कथालोक</span>
+  </footer>
+
+  <dialog class="player-dialog" id="player-dialog" aria-label="कहानी देखें">
+    <div class="player-topline">
+      <div class="player-brand">कथालोक<span>.</span></div>
+      <button class="player-close" id="player-close" aria-label="वीडियो बंद करें">×</button>
+    </div>
+    <video id="story-player" controls playsinline></video>
+    <div class="player-meta">
+      <div><p class="eyebrow" id="player-category"></p><h2 id="player-title"></h2><p id="player-description"></p></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
+</body>
+</html>

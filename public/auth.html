@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f1">
+  <meta name="description" content="कथालोक में प्रवेश करें या अपना नया खाता बनाएँ।">
+  <title>प्रवेश करें — कथालोक</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/css/auth.css">
+  <script src="/js/auth.js" defer></script>
+</head>
+<body>
+  <header class="auth-header">
+    <a class="brand" href="/">कथालोक<span>•</span></a>
+    <a class="home-link" href="/">मुखपृष्ठ पर लौटें <b>↗</b></a>
+  </header>
+  <main class="auth-layout">
+    <section class="welcome-panel">
+      <div class="welcome-badge"><span></span> कहानियों की नई दुनिया</div>
+      <h1>हर कहानी<br>आपके <em>नाम।</em></h1>
+      <p>अपनी पसंद की कहानियाँ खोजिए, नई सीख पाइए और अपनी यात्रा जारी रखिए।</p>
+      <div class="welcome-bottom"><span>सोचिए। सीखिए। आगे बढ़िए।</span><span>कथालोक</span></div>
+    </section>
+    <section class="form-panel">
+      <div class="form-card" id="auth-card">
+        <div class="card-heading">
+          <p class="eyebrow" id="form-eyebrow">आपका स्वागत है</p>
+          <h2 id="form-title">फिर से <span>आइए।</span></h2>
+          <p class="subheading" id="form-subtitle">अपने खाते में प्रवेश करें।</p>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="प्रवेश या नया खाता">
+          <button type="button" class="mode-button active" id="mode-login" role="tab" aria-selected="true">प्रवेश करें</button>
+          <button type="button" class="mode-button" id="mode-register" role="tab" aria-selected="false">नया खाता बनाएँ</button>
+        </div>
+        <form id="login-form" novalidate>
+          <label>ईमेल पता<input type="email" id="login-email" name="email" placeholder="आपका ईमेल पता" autocomplete="email" required></label>
+          <label>पासवर्ड<input type="password" id="login-password" name="password" placeholder="अपना पासवर्ड लिखें" autocomplete="current-password" required></label>
+          <button class="submit-button" type="submit">प्रवेश करें <span>→</span></button>
+        </form>
+        <form id="register-form" hidden novalidate>
+          <label>आपका नाम<input type="text" id="register-name" name="displayName" placeholder="पूरा नाम" autocomplete="name" maxlength="60" required></label>
+          <label>ईमेल पता<input type="email" id="register-email" name="email" placeholder="आपका ईमेल पता" autocomplete="email" required></label>
+          <label>पासवर्ड<input type="password" id="register-password" name="password" placeholder="कम से कम १० अक्षर" autocomplete="new-password" minlength="10" required></label>
+          <label>पासवर्ड दोबारा लिखें<input type="password" id="register-confirm" placeholder="पासवर्ड फिर से लिखें" autocomplete="new-password" required></label>
+          <button class="submit-button" type="submit">खाता बनाएँ <span>→</span></button>
+        </form>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <p class="privacy-note">आपकी जानकारी सुरक्षित रखी जाती है।</p>
+      </div>
+      <div class="signed-card" id="signed-card" hidden>
+        <p class="eyebrow">आप पहले से जुड़े हुए हैं</p>
+        <h2 id="signed-title">नमस्ते!</h2>
+        <p id="signed-description">आपका खाता सक्रिय है।</p>
+        <a href="/" class="submit-button signed-home">कहानियाँ देखें <span>→</span></a>
+        <button class="logout-button" id="logout-button" type="button">खाते से बाहर निकलें</button>
+      </div>
+    </section>
+  </main>
+  <footer class="auth-footer"><span>कथालोक</span><span>हर कहानी में एक नई सोच।</span></footer>
+</body>
+</html>
